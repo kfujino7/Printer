@@ -143,7 +143,15 @@ extension Image {
             
             var bytes = [UInt8]()
             for _ in 0..<nBytesPerLine {
-                bytes.append(UInt8(p0[Int(src[k])] + p1[Int(src[k + 1])] + p2[Int(src[k + 2])] + p3[Int(src[k + 3])] + p4[Int(src[k + 4])] + p5[Int(src[k + 5])] + p6[Int(src[k + 6])] + Int(src[k + 7])))
+                let b0 = p0[Int(src[k])]
+                let b1 = p1[Int(src[k + 1])]
+                let b2 = p2[Int(src[k + 2])]
+                let b3 = p3[Int(src[k + 3])]
+                let b4 = p4[Int(src[k + 4])]
+                let b5 = p5[Int(src[k + 5])]
+                let b6 = p6[Int(src[k + 6])]
+                let b7 = Int(src[k + 7])
+                bytes.append(UInt8(b0 + b1 + b2 + b3 + b4 + b5 + b6 + b7))
                 k = k + 8
             }
             data.append(bytes)
